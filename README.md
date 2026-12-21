@@ -1,8 +1,10 @@
 # Detecting Rare Overlap with Paired Maximum Registers
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25499222-blue.svg)](https://doi.org/10.5281/zenodo.25499222) · Originally published 2026-12-21 ([10.5281/zenodo.25499223](https://doi.org/10.5281/zenodo.25499223))
+
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
+[Manuscript (PDF)](https://tavisrudd.github.io/rare-overlap-sketches/main.pdf) · [TeX source](main.tex) · [Build](#building-the-paper)
 
 ## Overview
 
