@@ -1,0 +1,32 @@
+{
+  "window": {
+    "figure": "fig:window",
+    "states": [
+      {
+        "label": "Load 16",
+        "rings": [[60.97, 60.12], [96.13, 60.12]],
+        "text": "Levels 5–8 contain no subranks in the upper row and eight in the lower row. In the four-level register both maxima always lie at or below level 4. In the eight-level register the probability of that event rises from exp(−7/4) to exp(−3/2) as overlap doubles from 1/4 to 1/2."
+      },
+      {
+        "label": "Load 8",
+        "rings": [[52.18, 60.12], [87.34, 60.12]],
+        "text": "Levels 4–7 leave just the final four subranks in the upper row and eight in the lower row. In either layout the probability that both maxima lie at or below level 3 rises from exp(−7/4) to exp(−3/2) as overlap doubles from 1/4 to 1/2."
+      },
+      {
+        "label": "Load 4",
+        "rings": [[43.39, 60.12], [78.55, 60.12]],
+        "text": "Levels 3–6 contain eight subranks in each row, spread over two levels in the upper row and four in the lower row. In either layout the probability that both maxima lie at or below level 2 rises from exp(−7/4) to exp(−3/2) as overlap doubles from 1/4 to 1/2."
+      },
+      {
+        "label": "Load 2",
+        "rings": [[34.6, 60.12], [69.76, 60.12]],
+        "text": "Levels 2–5 contain twelve subranks in the upper row and eight in the lower row. In either layout the probability that both maxima lie at or below level 1 rises from exp(−7/4) to exp(−3/2) as overlap doubles from 1/4 to 1/2."
+      },
+      {
+        "label": "Load 1",
+        "rings": [[25.81, 60.12], [60.97, 60.12]],
+        "text": "Levels 1–4 contain all sixteen subranks in the upper row and eight in the lower row. At boundary 0 the event requires two empty registers. In either layout its probability rises from exp(−7/4) to exp(−3/2) as overlap doubles from 1/4 to 1/2."
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+digraph manuscript {
+  rankdir=BT;
+  node [shape=box, style=filled];
+  "lem:budget" [fillcolor="#ffffff", tooltip="absent"];
+  "lem:test" [fillcolor="#ffffff", tooltip="absent"];
+  "prop:six" [fillcolor="#ffffff", tooltip="absent"];
+  "prop:space" [fillcolor="#ffffff", tooltip="absent"];
+  "sec:fixed" [fillcolor="#ffffff", tooltip="absent"];
+  "sec:model" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-fixed" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-occupancy" [fillcolor="#ffffff", tooltip="absent"];
+  "tm-range" [fillcolor="#ffffff", tooltip="absent"];
+  "ertl" [shape=note, fillcolor="#eeeeee"];
+  "hyper" [shape=note, fillcolor="#eeeeee"];
+  "paslev" [shape=note, fillcolor="#eeeeee"];
+  "setsketch" [shape=note, fillcolor="#eeeeee"];
+  "values" [shape=note, fillcolor="#eeeeee"];
+  "ertl" -> "sec:model" [style=dotted];
+  "hyper" -> "sec:model" [style=dotted];
+  "lem:budget" -> "tm-fixed" [style=solid];
+  "lem:budget" -> "tm-range" [style=solid];
+  "lem:test" -> "prop:space" [style=solid];
+  "lem:test" -> "tm-fixed" [style=dashed];
+  "lem:test" -> "tm-fixed" [style=solid];
+  "lem:test" -> "tm-range" [style=solid];
+  "paslev" -> "sec:fixed" [style=dotted];
+  "paslev" -> "tm-fixed" [style=dotted];
+  "setsketch" -> "sec:model" [style=dotted];
+  "tm-fixed" -> "prop:space" [style=solid];
+  "tm-occupancy" -> "prop:space" [style=solid];
+  "tm-occupancy" -> "tm-range" [style=solid];
+  "tm-range" -> "prop:space" [style=solid];
+  "values" -> "sec:model" [style=dotted];
+}

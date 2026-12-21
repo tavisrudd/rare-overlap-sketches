@@ -1,0 +1,19 @@
+{
+  "context": "Two sites can agree on how to hash their keys before they see them. Later, all they have are two arrays of bucket maxima. How much of a small overlap survives that compression?",
+  "figure": {
+    "title": "How far above the usual maximum can the register see?",
+    "text": "Choose a load in Explore Proof. Count the marks between the two rings and compare the chance that neither side goes above the first ring. Both layouts store sixteen marks and an empty value."
+  },
+  "results": [
+    ["tm-range", "Find the number of bucket pairs needed when the load is unknown."],
+    ["lem:test", "Use the observed value of a tie to decide how much weight to give it."],
+    ["tm-fixed", "Pass from independent Poisson buckets to two sets of exactly the same size."],
+    ["prop:six", "Compare two layouts using 96 KiB per site. One count gives error below 2% where the other layout forces error above 48%."],
+    ["prop:space", "See why extra levels still help when both layouts cover the largest specified load."]
+  ],
+  "matters": [
+    "A tie far above the typical maximum is unlikely to be accidental. Identical registers can give different evidence depending on the value they share.",
+    "The six-bit example uses a known set size. The general test estimates the load from the same arrays. Both results assume independent hashing across distinct keys."
+  ],
+  "related": []
+}

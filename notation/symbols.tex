@@ -1,0 +1,357 @@
+
+% sec:model
+\ReaderSymbol{sec:model}{m}{Bucket pairs}{Positive integer}
+  {Each side stores one maximum for every bucket. The two arrays give $m$ paired observations.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{n}{Set size}{Positive integer}
+  {Each fixed set has $n$ distinct keys. The number of shared keys is an integer.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{L}{Load range}{Positive integer}
+  {The mean number of keys per bucket ranges from one to $2^L$ on each side.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{M}{Mark budget}{Positive integer}
+  {At most $M$ ordered nonempty values are available. Empty is a separate state.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{r}{Planned overlap}{Real number}
+  {The test distinguishes fractions $r$ and $2r$ in the Poisson experiment. For fixed sets it compares intersection sizes $\lfloor nr\rfloor$ and $2\lfloor nr\rfloor$.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\theta}{Actual overlap}{Fraction}
+  {The shared intensity divided by one marginal intensity, or the fraction of one fixed set shared by both sides.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\lambda}{Load}{Positive real number}
+  {The marginal mean number of distinct keys per bucket. For two equal fixed sets this is $n/m$.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{p_j}{Mark probability}{Probability mass}
+  {A key receives ordered mark $j$ with probability $p_j$. Its draw is repeated on the other side if the key is shared.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{j}{Rank index}{Positive integer}
+  {Indexes an ordered mark, or a geometric level when the layout is described before splitting into subranks.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{X}{First maximum}{Register value}
+  {The largest mark in the first bucket of a pair, or the empty value if it received no keys.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{Y}{Second maximum}{Register value}
+  {The largest mark in the second bucket of a pair, with the same empty convention.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{V}{Information scale}{Positive real number}
+  {The effective number of useful marks at the hardest load, up to absolute factors. It depends on the mark budget, load range and planned overlap.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{A}{Testing signal}{Nonnegative real number}
+  {The product $mr^2 V$ controls both the impossibility bound and the error exponent for the proposed test.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{c}{Lower constant}{Positive real number}
+  {An absolute constant whose value can change between bounds. In an error exponent it controls the decay rate.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{C}{Upper constant}{Positive real number}
+  {An absolute multiplicative constant. Its value may change between inequalities.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{K}{Final level}{Positive integer}
+  {The level at which all remaining geometric probability is collected before splitting into subranks.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{h}{Subranks per level}{Positive integer}
+  {Every level divides its probability equally among $h$ ordered marks.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\ell}{Load index}{Integer}
+  {At dyadic load $2^\ell$ this is the boundary between the first $\ell$ levels and the higher ones.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{e}{Euler’s number}{Positive real constant}
+  {The base of the natural exponential function.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\log}{Natural logarithm}{Function}
+  {The logarithm to base $e$ appears in the effective information scale.}
+  {}{sec:model}
+\ReaderSymbol{sec:info}{\log_2}{Binary logarithm}{Function}
+  {The logarithm to base two measures the load in geometric levels.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\exp}{Exponential}{Function}
+  {The natural exponential gives the probability of no arrivals when evaluated at minus the Poisson mean.}
+  {}{sec:model}
+\ReaderSymbol{sec:model}{\asymp}{Comparable size}{Relation}
+  {Each quantity is bounded above by a positive absolute constant times the other.}
+  {}{sec:model}
+
+% sec:info
+\ReaderSymbol{sec:info}{Q_j}{Inclusive upper tail}{Probability}
+  {The probability that a key has mark at least $j$, including the mark itself.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{x}{Load at the mark}{Nonnegative real number}
+  {The expected number $\lambda p_j$ of keys on one side receiving this exact mark.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{u}{Load above the mark}{Nonnegative real number}
+  {The expected number $\lambda(Q_j-p_j)$ of keys on one side receiving a strictly larger mark.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{D_j}{Tie probability}{Function of overlap and load}
+  {The probability that both registers equal the same nonempty mark $j$.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{P}{First probability law}{Discrete distribution}
+  {One of the two probability mass functions compared by Hellinger distance.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{Q}{Second probability law}{Discrete distribution}
+  {The other law in the distance calculation. The indexed upper tail $Q_j$ elsewhere belongs to the mark law.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{P_i}{First mass}{Probability}
+  {The probability assigned by the first law to outcome $i$.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{Q_i}{Second mass}{Probability}
+  {The probability assigned by the second law to outcome $i$ in the Hellinger sum.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{H}{Hellinger distance}{Nonnegative real number}
+  {The Euclidean distance between the vectors of square roots of the two mass functions, without a normalizing factor.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{B}{Visibility bound}{Function of load and overlap scale}
+  {A sum over marks that discounts ranks buried below a maximum and ranks too rare to contribute at the tested overlap.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{i}{Summation index}{Nonnegative integer}
+  {Indexes marks in the tail sum, outcomes in the Hellinger sum and the number of draws in the geometric sampling interpretation.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{z}{Tail threshold}{Nonnegative real number}
+  {A threshold on the expected mass above an observed maximum, and a real integration variable in the alphabet bound.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{b_j}{Truncated tail}{Positive real number}
+  {The larger of the inclusive upper tail and the reciprocal of the largest allowed load.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{w_j}{Relative mass}{Fraction}
+  {The ratio $p_j/b_j$ charges the mark to the part of the upper tail that it occupies.}
+  {}{sec:info}
+\ReaderSymbol{sec:info}{\partial_\theta}{Partial derivative}{Differential operator}
+  {Vary the indicated parameter while holding the other independent inputs fixed.}
+  {}{sec:info}
+
+% sec:test
+\ReaderSymbol{sec:test}{\ell}{Estimated level}{Integer between zero and $L$}
+  {The lower median of the first group’s left levels, clipped to the prescribed load range.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{a}{Rescaled load}{Positive real number}
+  {The mean load divided by $2^\ell$. On the good pilot event it lies between $1/8$ and $8$.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{\widehat a}{Fitted rescaled load}{Statistic}
+  {Minus the logarithm of the clipped fraction of second-group left levels at most $\ell$.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{z}{Estimation tolerance}{Positive real number}
+  {The deviation threshold for the rescaled load estimate.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{d}{Level offset}{Integer}
+  {The test uses offsets from one through $L$ above the estimated level.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{w}{Reference mass}{Positive real number}
+  {For offset $d$ use $2^{-d}/h$ per subrank. The threshold still uses the exact probability of the clipped last level.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{S}{Weight sum}{Positive real function}
+  {Sum $w/(w+r)$ over the next $L$ levels and all their subranks. This is comparable to $V$.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{\Pr}{Probability}{Probability measure}
+  {Probability under the specified Poisson experiment, conditional on the good first group for the pilot bound.}
+  {}{sec:test}
+\ReaderSymbol{sec:test}{O}{Order bound}{Asymptotic notation}
+  {The operation or counter count is bounded by a constant times the displayed quantity.}
+  {}{sec:test}
+\ReaderUse{paper-start}{sec:model}{m}
+\ReaderUse{paper-start}{sec:model}{n}
+\ReaderUse{paper-start}{sec:model}{M}
+\ReaderUse{paper-start}{sec:model}{L}
+\ReaderUse{paper-start}{sec:model}{r}
+\ReaderUse{paper-start}{sec:model}{\log}
+\ReaderUse{sec:info}{sec:model}{M}
+\ReaderUse{sec:info}{sec:model}{L}
+\ReaderUse{sec:info}{sec:model}{m}
+\ReaderUse{sec:info}{sec:model}{V}
+\ReaderUse{sec:info}{sec:model}{p_j}
+\ReaderUse{sec:info}{sec:model}{j}
+\ReaderUse{sec:info}{sec:model}{X}
+\ReaderUse{sec:info}{sec:model}{Y}
+\ReaderUse{sec:info}{sec:model}{r}
+\ReaderUse{sec:info}{sec:model}{\theta}
+\ReaderUse{sec:info}{sec:model}{\lambda}
+\ReaderUse{sec:info}{sec:model}{\ell}
+\ReaderUse{sec:info}{sec:model}{C}
+\ReaderUse{sec:info}{sec:model}{e}
+\ReaderUse{sec:info}{sec:model}{\asymp}
+\ReaderUse{sec:info}{sec:model}{\log}
+\ReaderUse{sec:test}{sec:model}{A}
+\ReaderUse{sec:test}{sec:model}{M}
+\ReaderUse{sec:test}{sec:model}{L}
+\ReaderUse{sec:test}{sec:model}{V}
+\ReaderUse{sec:test}{sec:model}{C}
+\ReaderUse{sec:test}{sec:model}{c}
+\ReaderUse{sec:test}{sec:model}{e}
+\ReaderUse{sec:test}{sec:model}{\exp}
+\ReaderUse{sec:test}{sec:model}{\asymp}
+\ReaderUse{sec:test}{sec:model}{\log}
+\ReaderUse{sec:test}{sec:info}{\log_2}
+\ReaderUse{sec:test}{sec:model}{h}
+\ReaderUse{sec:test}{sec:model}{j}
+\ReaderUse{sec:test}{sec:model}{m}
+\ReaderUse{sec:test}{sec:model}{r}
+\ReaderUse{sec:test}{sec:model}{\theta}
+\ReaderUse{sec:test}{sec:model}{\lambda}
+\ReaderUse{sec:test}{sec:info}{B}
+\ReaderUse{sec:test}{sec:info}{D_j}
+\ReaderUse{sec:test}{sec:info}{u}
+\ReaderUse{sec:test}{sec:info}{x}
+\ReaderUse{sec:test}{sec:info}{\partial_\theta}
+\ReaderDetail{sec:model}{r}{restriction}
+  {The design problem assumes $0<r\le1/4$. With fixed counts $mr\ge1$ ensures a positive smaller overlap at the lowest load.}
+\ReaderDetail{sec:model}{M}{restriction}
+  {The worst-load result uses $M\ge4L$. The chosen register may leave some of its budget unused.}
+\ReaderDetail{sec:model}{\theta}{fact}
+  {For sets of equal size the Jaccard similarity is $\theta/(2-\theta)$.}
+\ReaderDetail{sec:model}{h}{fact}
+  {The proposed design uses $\lfloor M/(2L)\rfloor$ subranks at each of $2L$ levels.}
+\ReaderDetail{sec:info}{D_j}{fact}
+  {A tie can result from independent occurrences at that mark or from shared keys. The proof differentiates the full tie probability.}
+
+% Fixed counts
+\ReaderUse{sec:fixed}{sec:model}{L}
+\ReaderUse{sec:fixed}{sec:model}{M}
+\ReaderUse{sec:fixed}{sec:model}{m}
+\ReaderUse{sec:fixed}{sec:model}{n}
+\ReaderUse{sec:fixed}{sec:model}{r}
+\ReaderUse{sec:fixed}{sec:model}{\lambda}
+\ReaderUse{sec:fixed}{sec:model}{A}
+\ReaderUse{sec:fixed}{sec:model}{V}
+\ReaderUse{sec:fixed}{sec:model}{\theta}
+\ReaderUse{sec:fixed}{sec:model}{\ell}
+\ReaderUse{sec:fixed}{sec:model}{c}
+\ReaderUse{sec:fixed}{sec:model}{C}
+\ReaderUse{sec:fixed}{sec:model}{e}
+\ReaderUse{sec:fixed}{sec:model}{p_j}
+\ReaderUse{sec:fixed}{sec:info}{B}
+\ReaderUse{sec:fixed}{sec:info}{Q_j}
+
+\ReaderSymbol{sec:fixed}{s}{Smaller overlap}{Positive integer}
+  {The smaller proposed number of shared keys is $\lfloor nr\rfloor$.}
+  {}{tm-fixed}
+\ReaderDetail{sec:fixed}{s}{restriction}
+  {The second count is twice the rounded count. The condition $mr\ge1$ keeps the two counts distinct.}
+\ReaderSymbol{sec:fixed}{k}{Shared keys}{Integer}
+  {The two sets share $s$ or $2s$ keys. Each shared key produces one matched pair in the two lists.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{P_k}{Law at fixed counts}{Probability distribution}
+  {The joint distribution of both arrays of maxima when exactly $k$ keys are common to the sets.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{P_s}{Smaller overlap law}{Probability distribution}
+  {The paired arrays come from sets with $s$ shared keys.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{P_{2s}}{Larger overlap law}{Probability distribution}
+  {The paired arrays come from sets with $2s$ shared keys.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\operatorname{TV}}{Total variation distance}{Number between zero and one}
+  {The largest difference in probability assigned to the same event by the two laws.}
+  {}{tm-fixed}
+\ReaderDetail{sec:fixed}{\operatorname{TV}}{fact}
+  {The best test with equal prior probabilities has average error equal to half of one minus this distance.}
+\ReaderSymbol{sec:fixed}{N}{List length}{Positive integer}
+  {Each list has $N$ slots. After setting aside the private pilots this leaves $n-\lfloor n/4\rfloor$ slots per side.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{D}{Alphabet size}{Positive integer}
+  {The number of symbols having positive probability. A cycle contributes one for each possible common symbol.}
+  {}{tm-fixed}
+\ReaderDetail{sec:fixed}{D}{fact}
+  {After pooling, at most one symbol remains in addition to the visible symbols with $\lambda p_j\ge r$.}
+\ReaderSymbol{sec:fixed}{\pi_a}{Symbol probability}{Positive real}
+  {The chance that a single list entry takes symbol $a$.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\pi_{X_i}}{Probability of the observed symbol}{Positive real}
+  {The probability assigned to the left entry at position $i$ by a single independent draw.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{R}{Matching likelihood ratio}{Nonnegative random variable}
+  {The likelihood under a uniform hidden matching divided by that under independent lists.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\mathbf{1}}{Indicator}{Zero or one}
+  {The matched edge contributes zero unless the two symbols agree.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{X_i}{Left entry}{Random symbol}
+  {The draw in slot $i$ of the left list, copied to its partner if matched.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{Y_j}{Right entry}{Random symbol}
+  {The draw in slot $j$ of the right list.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{i}{Left position}{Integer index}
+  {The left endpoint of a matching edge.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{j}{Right position or mark}{Integer index}
+  {In an edge $(i,j)$ this is the right position. In a symbol $(b,j)$ it is the mark in bucket $b$.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{a}{Local argument}{Scalar}
+  {In $\pi_a$ this labels a symbol. In the factorials it is the starting value. In the conditioning argument it denotes a Poisson mean.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{d}{Selected edges}{Nonnegative integer}
+  {The selected cycles use $d$ edges of the first matching. This is the number of factors in the falling and rising factorials.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{(a)_d}{Falling factorial}{Product}
+  {Multiply $d$ successive terms starting at $a$ and decreasing by one. The empty product is one.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{a^{\overline d}}{Rising factorial}{Product}
+  {Multiply $d$ successive terms starting at $a$ and increasing by one. The empty product is one.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\mathbb E_0}{Expectation under independence}{Averaging operator}
+  {Average over two independent lists before any paired copies are imposed.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{X}{Signal bound at one load}{Positive real}
+  {The quantity $mr^2B(\lambda,r)$ controls both the retained alphabet and the cost of restoring pooled draws.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{b}{Bucket}{Integer index}
+  {The bucket of a draw with symbol $(b,j)$.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\delta}{Fraction of good buckets}{Positive constant}
+  {This lower bound on the fraction of buckets where both pilots reach the median ensures that enough arrivals remain hidden.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{E}{Test error}{Event}
+  {An error determined by the two arrays of maxima. Conditioning on the totals transfers its probability to the fixed sets.}
+  {}{tm-fixed}
+\ReaderSymbol{sec:fixed}{\Pr_{\mathrm{Poisson}}}{Poisson probability}{Probability measure}
+  {The three arrival counts fluctuate independently before conditioning on their totals.}
+  {}{tm-fixed}
+
+% What to store
+\ReaderUse{sec:choice}{sec:model}{m}
+\ReaderUse{sec:choice}{sec:model}{n}
+\ReaderUse{sec:choice}{sec:model}{\theta}
+\ReaderUse{sec:choice}{sec:model}{e}
+\ReaderUse{sec:choice}{sec:model}{\log}
+\ReaderUse{sec:choice}{sec:model}{\exp}
+\ReaderUse{sec:choice}{sec:model}{L}
+\ReaderUse{sec:choice}{sec:model}{M}
+\ReaderUse{sec:choice}{sec:model}{r}
+\ReaderUse{sec:choice}{sec:info}{\log_2}
+\ReaderUse{sec:choice}{sec:model}{p_j}
+\ReaderUse{sec:choice}{sec:model}{\lambda}
+\ReaderUse{sec:choice}{sec:model}{V}
+\ReaderUse{sec:choice}{sec:model}{\asymp}
+\ReaderUse{sec:choice}{sec:info}{B}
+\ReaderSymbol{sec:choice}{w}{Unit-load weight scale}{Probability}{At known unit load use the actual mark probability $w=p_j$. A tie then scores $1/(p_j+r)$.}{}{prop:space}
+
+\ReaderSymbol{sec:choice}{z}{Mean fraction below the cut}{Probability}
+  {At overlap $\theta$, a bucket contributes to the count when both levels are at most twelve. The probability is $(1-1/n)^{(2-\theta)n}$.}
+  {}{prop:six}
+\ReaderSymbol{sec:choice}{z'}{Change in the mean}{Derivative}
+  {The derivative of the mean fraction with respect to overlap exceeds $1/8$ between the two proposed fractions.}
+  {}{prop:six}
+\ReaderSymbol{proof-prop:six}{i}{Group size}{Positive integer}
+  {The number of buckets tested together for the absence of a key crossing the cut.}
+  {}{prop:six}
+\ReaderSymbol{proof-prop:space}{i}{Subrank index}{Integer index}
+  {The ordered mark identifying one subrank in level $j$ of the shorter layout.}
+  {}{prop:space}
+\ReaderSymbol{sec:choice}{Q_i}{Inclusive upper tail}{Probability}
+  {The chance that a key has mark at least $i$. The product $\lambda Q_i$ bounds the visibility of that subrank through the exponential in $B$.}
+  {}{prop:space}
+\ReaderSymbol{sec:choice}{j}{Mark or level index}{Positive integer}
+  {In $p_j$ this indexes one ordered mark. In $2^{L-j}$ it indexes a geometric level containing four subranks.}
+  {}{prop:space}
+\ReaderSymbol{sec:choice}{d}{Levels below the last level}{Nonnegative integer}
+  {Writing $d=L-j$ bounds the contribution of each of the four subranks by $\exp(-2^d/32)$. Extending the sum to all $d\ge0$ bounds it uniformly in $L$.}
+  {}{prop:space}
+
+\ReaderSymbol{sec:info}{p_i}{Mark mass}{Probability}
+  {The chance of mark $i$ in the sum defining the inclusive upper tail.}{}{sec:info}
+\ReaderSymbol{sec:info}{dz}{Integration element}{Differential}
+  {Integrate in the tail probability coordinate $z$ from zero to one.}{}{lem:budget}
+\ReaderSymbol{sec:test}{\partial_a}{Load derivative}{Differential operator}
+  {Differentiate the tie probability with respect to the rescaled load, holding overlap and the selected level fixed.}{}{lem:test}
+\ReaderSymbol{sec:fixed}{(k)_d}{Ordered choices of matches}{Falling factorial}
+  {The product of $d$ descending factors starting at the number of shared keys $k$.}{}{tm-fixed}
+\ReaderSymbol{sec:fixed}{(N)_d}{Ordered choices of positions}{Falling factorial}
+  {Select $d$ distinct positions in order from a list of length $N$.}{}{tm-fixed}
+\ReaderSymbol{sec:fixed}{(D-1)^{\overline d}}{Cycle weight sum}{Rising factorial}
+  {The sum of the permutation weights is the product of $d$ successive integers starting at $D-1$.}{}{tm-fixed}

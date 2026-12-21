@@ -1,0 +1,22 @@
+{
+  "title": "Detecting Rare Overlap with Paired Maximum Registers",
+  "description": "Two streams retain paired maximum registers. We determine the worst-case number of register pairs needed to distinguish a small shared fraction from twice that fraction when the common load is unknown. A weighted count of ties attains the rate for Poisson arrivals and for equal-sized fixed sets. The bounds optimize over predetermined ordered mark laws. An equal-storage comparison shows how allocating more levels can preserve detectability.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "streaming algorithms",
+    "set similarity",
+    "hypothesis testing",
+    "sketching",
+    "maximum registers"
+  ]
+}

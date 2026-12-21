@@ -1,0 +1,102 @@
+{
+  "schema": "rare-overlap-sketches-claims-v1",
+  "coverage_summary": {
+    "absent": 7,
+    "fragment": 0,
+    "conditional_deduction": 0,
+    "complete": 0
+  },
+  "claims": [
+    {
+      "manuscript_label": "tm-range",
+      "objects": "Independent pairs of maximum registers with a common marginal load.",
+      "hypotheses": "The mark distribution is chosen before observing the load. The budget allows at least four marks per doubling of the load range, plus a separate empty state. Compare a positive overlap fraction at most one quarter with twice that fraction.",
+      "conclusion": "For small values of the testing exponent, some load forces error close to one half even if the test knows the load. One distribution and a test without the load reach the corresponding testing rate uniformly.",
+      "cautions": "The lower bound concerns predetermined ordered maxima. The choice of register distribution and the information supplied to the test are separate.",
+      "proof_route": "Average the per-mark information bound over dyadic loads. Weight ties at levels above a fitted marginal cutoff to attain the resulting scale.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "e51e655bfc862ccf81c37e35dd620f5107902b24799682c8dbe5ed3c2dc5934e"
+    },
+    {
+      "manuscript_label": "tm-occupancy",
+      "objects": "A pair of maxima from private and shared Poisson arrivals.",
+      "hypotheses": "The load is fixed. Compare an overlap fraction at most one quarter with twice that fraction under the same ordered mark law.",
+      "conclusion": "A weighted sum over marks bounds the squared Hellinger distance. Between loads one and two, the tie probabilities alone give its order.",
+      "cautions": "The two-sided estimate applies only in the specified bounded load range. Unequal pairs remain observable at every load.",
+      "proof_route": "Separate ties from unequal maxima and integrate the derivatives of square roots of cell probabilities. At bounded load the change in each tie probability supplies a matching lower bound.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "9686abde4e78f86ed599eb861040eb33fea7022266fe4190640f4eb69def60f9"
+    },
+    {
+      "manuscript_label": "lem:budget",
+      "objects": "A weighted sum over marks that can affect a maximum.",
+      "hypotheses": "Each mark has a specified probability and an inclusive tail. Average over the dyadic loads from one through the top load.",
+      "conclusion": "The average is bounded by an absolute constant times the effective number of states in the testing rate.",
+      "cautions": "A small average guarantees a hard load for the chosen law. It need not be the same load for every law.",
+      "proof_route": "Sum the rising and decaying contributions separately. Integrate over disjoint tail intervals and use concavity to combine the contributions of the marks.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "4437a776ebdfbf60b0a599f193ef00af4884cee22fbc3eb54f0a8a47bacff04b"
+    },
+    {
+      "manuscript_label": "lem:test",
+      "objects": "Paired maxima with geometric levels and uniform subranks.",
+      "hypotheses": "The load is unknown. The lower range ends at the planned fraction. The upper range runs from one and a half to twice that fraction.",
+      "conclusion": "A test based on weighted ties attains a uniform exponential error bound.",
+      "cautions": "Only ties on the same nonempty mark enter the statistic. The test uses the planned overlap scale.",
+      "proof_route": "Use separate buckets to locate the relevant levels and estimate the residual load. Compare weighted ties to their fitted mean between the two alternatives.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "27d1258272c65c4ee79fad4453c40b35af3bc0d7501fa3d21793ba89f9520903"
+    },
+    {
+      "manuscript_label": "tm-fixed",
+      "objects": "Two sets of the same fixed size and their paired maxima.",
+      "hypotheses": "The shared count is the floor of the planned fraction times set size or twice that integer. The bucket count times the planned fraction is at least one.",
+      "conclusion": "The variation bound at each size gives a lower bound on testing error at some dyadic load. One design and test attain the exponential upper bound uniformly without the set size.",
+      "cautions": "The overlap count is integral. Conditioning makes the buckets dependent.",
+      "proof_route": "Superpose two partial matchings to bound a likelihood second moment. Pool marks that cannot change the maxima or have small mass. For the test, unobserved Poisson counts control the effect of conditioning on the totals.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "6c142098dd144a5f7fb9e48222d18770cce2bc3a6751a76ecb3229920c1365c2"
+    },
+    {
+      "manuscript_label": "prop:six",
+      "objects": "Two arrays of six-bit registers on sets of equal fixed size.",
+      "hypotheses": "Each set contains 536,870,912 keys spread over 131,072 buckets. The overlap fraction is either one sixteenth or one eighth. Both layouts have 48 ordered marks.",
+      "conclusion": "With six levels every test has maximum error above 0.48. With 24 levels a count of buckets at or below a common cut gives error below 0.02.",
+      "cautions": "The two layouts spend the same number of bits. The short layout saturates at the specified load.",
+      "proof_route": "Bound the probability of seeing the top mark everywhere. For the longer layout, control both tails of the count by bounding joint hit and miss probabilities.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "004e95fe882aab678a10b4c0dbe3b95cad961831e60decb922a1e11e1de5fe28"
+    },
+    {
+      "manuscript_label": "prop:space",
+      "objects": "Four subranks per level versus twice as many levels with two subranks each.",
+      "hypotheses": "The overlap scale is the reciprocal of the number of doublings. Take the stated growing sequence of bucket counts, divisible by the number of doublings.",
+      "conclusion": "Both layouts allow vanishing error at unit load. At the largest load the shorter layout gives only chance performance, while the longer one succeeds uniformly in both experiments.",
+      "cautions": "The shorter layout reaches the nominal load range. Its failure concerns the extra levels needed to distinguish rare overlaps.",
+      "proof_route": "At load one, sum the evidence in the levels with appreciable mass. At the upper endpoint the shorter layout has bounded information weight. Apply the uniform testing bounds to the longer layout.",
+      "coverage": "absent",
+      "declarations": [],
+      "terminal_digest": null,
+      "proof_required": true,
+      "statement_digest": "9f70ef6fe99b5e583c8de47a2c1a2f1540704e55e4221d3243240f97c3b2262c"
+    }
+  ]
+}

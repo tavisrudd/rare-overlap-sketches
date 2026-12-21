@@ -1,0 +1,115 @@
+{
+  "schema": "rare-overlap-sketches-imported-sources-v1",
+  "sources": {
+    "ertl": {
+      "citation": "ertl",
+      "version": "arXiv:1702.01284v2",
+      "sha256": "121ba14025279e18b223d36c0fd2d1d1cf3f5dde89b95b12b2d4388cd1d0e106",
+      "read_depth": "Partial",
+      "pinpoint": "Section 5.1, equations (63) and (68).",
+      "used": "The joint distribution of two register maxima comes from two private streams and one shared stream.",
+      "conventions": [
+        {
+          "aspect": "Shared input",
+          "requirement": "Each shared key contributes the same register value to both sides.",
+          "matched": "Both copies have the same bucket and mark. The shared maximum must satisfy both upper bounds, so the smaller bound applies."
+        },
+        {
+          "aspect": "Load",
+          "requirement": "Each marginal load includes the shared intensity.",
+          "matched": "Both sides have the same total load. The overlap fraction is the shared intensity divided by this load."
+        },
+        {
+          "aspect": "Independence",
+          "requirement": "The Poisson likelihood factors across buckets.",
+          "matched": "For fixed counts the proof instead controls the effect of conditioning on the totals."
+        }
+      ]
+    },
+    "setsketch": {
+      "citation": "setsketch",
+      "version": "arXiv:2101.00314v3",
+      "sha256": "c40a7a90100aee47537da0632e7c1948bd26046f34049776e71db41365ebc7a4",
+      "read_depth": "Partial",
+      "pinpoint": "Comparison counts and Fisher information around equation (13).",
+      "used": "The comparison likelihood groups corresponding registers by their relative order.",
+      "conventions": [
+        {
+          "aspect": "Overlap parameter",
+          "requirement": "Jaccard similarity divides intersection size by union size.",
+          "matched": "For equal set sizes and shared fraction \\(\\theta\\), the Jaccard similarity is \\(\\theta/(2-\\theta)\\)."
+        },
+        {
+          "aspect": "Observation",
+          "requirement": "The comparison counts distinguish a larger left register, equality and a larger right register.",
+          "matched": "The weighted statistic also records which nonempty value produced an equality. The procedure estimates load from separate buckets."
+        }
+      ]
+    },
+    "values": {
+      "citation": "values",
+      "version": "10.4230/LIPIcs.CPM.2023.20",
+      "sha256": "1569cbe35c7ac5a075d5c9537f6391f47acd8c3b8f49a9855fc7755971a44a32",
+      "read_depth": "Partial",
+      "pinpoint": "Abstract and Section 4.1, Prior Distribution.",
+      "used": "A matching MinHash value can inform the estimate beyond the occurrence of a match.",
+      "conventions": [
+        {
+          "aspect": "Prior",
+          "requirement": "The calculation in Section 4.1 gives equal prior mass to the possible intersection sizes considered there.",
+          "matched": "The testing criterion here controls the larger error probability over the load range without assigning a prior."
+        },
+        {
+          "aspect": "Match",
+          "requirement": "MinHash retains the minimum hash value.",
+          "matched": "Quantization can give equal register values even when different keys attain the two extrema. Both contributions enter the tie probability."
+        }
+      ]
+    },
+    "paslev": {
+      "citation": "paslev",
+      "version": "arXiv:2311.05874v1",
+      "sha256": "614a0a97fb7ae649b8552a120b51647685e2846bb01f6a0e3794571eefc72bb0",
+      "read_depth": "Partial",
+      "pinpoint": "Second moment of the likelihood ratio, equations (56) and (71).",
+      "used": "Two independent permutations in a likelihood second moment lead to a count by cycles.",
+      "conventions": [
+        {
+          "aspect": "Matching",
+          "requirement": "The alternative pairs all rows by an unknown permutation.",
+          "matched": "With fixed overlap only the common keys pair rows. Two partial matchings can also produce paths, which integrate to one."
+        },
+        {
+          "aspect": "Distribution",
+          "requirement": "Dependence preserves the two marginal distributions.",
+          "matched": "A matched key copies the bucket and mark. Each single list retains its original distribution."
+        }
+      ]
+    },
+    "hyper": {
+      "citation": "hyper",
+      "version": "arXiv:1710.08436v5",
+      "sha256": "872695eeadc7dd3c836e3be4b89ea68da1a264b37b289dc599cb81d6a412ebcf",
+      "read_depth": "Partial",
+      "pinpoint": "Figure 1, Section 2.1.4 and Theorem 1.",
+      "used": "HyperMinHash divides the representation of a minimum between an exponent and a mantissa and accounts for accidental matches.",
+      "conventions": [
+        {
+          "aspect": "Order",
+          "requirement": "Small hashes have more leading zeros. Among equal exponents a smaller mantissa gives a smaller hash.",
+          "matched": "Order levels increasingly and reverse the within-level order of minima to describe a maximum. Each level here has equally likely subranks."
+        },
+        {
+          "aspect": "Storage",
+          "requirement": "HyperMinHash allocates bits to the exponent and mantissa.",
+          "matched": "The budget counts ordered nonempty states. Each register also has a distinct empty state."
+        },
+        {
+          "aspect": "Collisions",
+          "requirement": "Theorem 1 considers collisions between disjoint sets.",
+          "matched": "Even when the shared intensity vanishes, two private maxima can tie. The proof calculates the mass of a tie at each mark."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+% A stack is one level. Adjacent boundaries are one unit apart.
+\newcommand{\WindowFigure}{%
+  \begin{scope}[x=1.17cm,y=1cm,line join=round,
+    every node/.style={font=\small,inner sep=1pt}]
+    \node[anchor=east,draw=black!50,minimum width=1.65cm,minimum height=.56cm] at (-1.40,2.42) {Level};
+    \foreach \j in {1,...,8}{
+      \node at (\j-.5,2.42) {\j};
+    }
+    % The same scale separates the two layouts.
+    \node[anchor=east,draw=black!50,minimum width=1.65cm,minimum height=.56cm] at (-1.40,0) {Boundary};
+    \draw[black!50,thin] (-.32,.36) -- (8.32,.36)
+                         (-.32,-.36) -- (8.32,-.36);
+    \foreach \j in {0,...,8}{
+      \node at (\j,0) {\j};
+      \draw[black!50,thin] (\j,.36) -- (\j,.57)
+                            (\j,-.36) -- (\j,-.57);
+    }
+    \foreach \levels/\subranks/\base/\tone/\layout in {4/4/.65/80/Short,8/2/-1.37/60/Long}{
+      \node[anchor=east,draw=black!50,minimum width=1.65cm,minimum height=.56cm] at (-1.40,\base+.18*\subranks) {\layout};
+      \node at (-.68,\base+.18*\subranks) {Empty};
+      \draw[black!\tone,line width=.8pt]
+        (-1.20,\base+.18*\subranks-.26) rectangle ++(1.04,.52);
+      \foreach \j in {1,...,\levels}{
+        \draw[black!\tone,line width=.8pt]
+          (\j-.88,\base) rectangle ++(.76,.36*\subranks);
+        \foreach \k in {1,...,\numexpr\subranks-1\relax}{
+          \draw[black!\tone] (\j-.88,\base+.36*\k) -- ++(.76,0);
+        }
+      }
+      % The last level also receives the entire remaining tail.
+      \draw[black!\tone,line width=.65pt]
+        (\levels-.95,\base-.08) rectangle ++(.90,.36*\subranks+.16);
+    }
+  \end{scope}%
+}

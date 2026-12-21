@@ -1,0 +1,567 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,amscd,mathtools}
+\usepackage{booktabs,needspace}
+\usepackage{tikz,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfkeywords={streaming algorithms, set similarity, hypothesis testing, sketching, maximum registers},pdfauthor={Tavis Rudd},pdftitle={Detecting Rare Overlap with Paired Maximum Registers}}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Example}
+\input{formal-annotations}
+\input{reader-annotations}
+\title{Detecting Rare Overlap with Paired Maximum Registers}
+\author{Tavis Rudd}
+\date{December 2026}
+\input{figures}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two streams share a small fraction of their keys. Each stream reports
+only the largest random mark in each of $m$ buckets, with a common
+hash on shared keys. How should one spend $M$ possible nonempty
+register values when the mean load lies between $1$ and $2^L$?
+For $M\ge4L$, distinguishing overlap $r$ from $2r$ at fixed error
+has optimal worst-case bucket count of order
+\[
+ \frac{1}{r^2\min\{M,(M/L)\log(1+L/(Mr))\}} .
+\]
+One mark law, common to all buckets and chosen before the load,
+works for all $0<r\le1/4$. The test estimates
+the load and weights ties by their observed values. We prove matching
+bounds for independent Poisson buckets and for two sets of equal fixed
+size $n$, where $mr\ge1$ and the intersection sizes are
+$\lfloor nr\rfloor$ and $2\lfloor nr\rfloor$. Two layouts using the same space can differ
+even in whether their full arrays permit consistent testing.
+\end{abstract}
+
+\section{Range or precision?}\label{sec:model}
+\ReaderFocus{tm-range}\ReaderCites{hyper,ertl,setsketch,values}
+
+Suppose two sites each keep a small summary of the distinct keys in a
+stream. Later they need to decide whether one key in sixteen occurs at
+both sites or one in eight. Repeated sightings of a key should leave
+the summary unchanged. The sites can agree on a hash in advance, but
+they cannot go back and hash the keys again.
+
+Consider a register that remembers the largest mark in a bucket.
+A high mark is rare. We can spend another bit distinguishing more
+levels of rarity or distinguishing more marks within a level. The
+choice affects what can be learned even if the two arrays are read
+together by the best possible test. Section~\ref{sec:choice} gives
+a fixed-size example with 96 KiB per site and a second comparison
+where both layouts cover the nominal load range.
+
+\paragraph{Experiment.}
+There are $m$ bucket pairs. In each pair generate independent Poisson
+counts of keys private to the first side, private to the second, and
+shared, with respective means
+\[
+ \lambda(1-\theta),\qquad\lambda(1-\theta),\qquad\lambda\theta .
+\]
+Pairs are independent. Each distinct key receives an independent
+mark with probabilities $p_j$ on an ordered alphabet of at most $M$
+values. A shared key has the same mark on both sides. The law is
+common to all buckets and chosen before the load or hypothesis is
+known. The observations $X,Y$ in a pair are the maxima, with a
+separate empty value below all marks. Only the paired arrays are
+observed. Taking maxima also merges summaries of disjoint parts
+of a stream.
+
+For fixed sets of size $n$ each, hash every distinct key independently
+to a uniform bucket and an independent mark. A shared key uses the
+same draw twice. Now $\lambda=n/m$ and $\theta$ is the intersection
+size divided by $n$. The Jaccard similarity is $\theta/(2-\theta)$.
+The two experiments give different laws. Theorem~\ref{tm-fixed} gives
+the fixed-size result, including the rounding convention.
+
+\paragraph{Testing criterion.}
+For positive integers $m,L,M$ with $M\ge4L$, take $1\le\lambda\le2^L$
+and $0<r\le1/4$. The test knows $m,L,M,r$ and the mark law.
+Its risk is the larger of the two error probabilities, maximized
+over the allowed loads. Put
+\[
+ V=\min\left\{M,\frac M L\log\left(1+\frac L{Mr}\right)\right\},
+ \qquad A=mr^2V .
+\]
+Logarithms are natural unless a base is shown. The positive absolute
+constants $c,C$ may change between occurrences. We write $\asymp$
+for bounds in both directions by such constants.
+
+\begin{theorem}[Testing with unknown load]\label{tm-range}\coverage{absent}
+\ReaderInteractive{window}
+In the Poisson experiment, testing $\theta=r$ against $\theta=2r$
+has risk at least $(1-C\sqrt A)/2$ for every mark law, even if
+the test is given the load. A law depending only on $M,L$ and a
+test without the load attain risk at most $C e^{-cA}$.
+\end{theorem}
+
+Thus the required number of pairs at any fixed error strictly between
+zero and one half is of order $1/(r^2 V)$, with constants depending on the error. When $Mr/L$ is large,
+$V$ is of order $1/r$. When $r$ is very small at fixed $M,L$,
+$V$ reaches $M$. In between, a register has to serve several loads
+and the factor $M/L$ matters.
+
+\paragraph{The layout.}
+Choose a level with probability $2^{-j}$ at level $j$ until a
+last level $K$, which receives the remaining mass $2^{1-K}$.
+Split every level into $h$ equally likely ordered subranks.
+A higher level wins, with subrank breaking ties. The attaining
+design has $K=2L$ and $h=\lfloor M/(2L)\rfloor$. It stores
+$1+Kh$ states, including empty. For comparison, Figure~\ref{fig:window}
+spends the same space in two ways.
+
+\ReaderFigure{The upper register has four stacks of four marks. The lower has eight stacks of two. At boundary four, only the lower register has marks in the next four levels.}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\WindowFigure
+\end{tikzpicture}
+\caption{Two registers with sixteen marks each. A double border marks
+the final level. Count the cells in the next four levels from boundary
+zero and then from boundary four. The upper count falls from sixteen
+to zero. The lower count stays at eight.}\label{fig:window}
+\end{figure}
+
+At load $2^\ell$, consider the event that both maxima have level
+at most $\ell$, with empty at level zero. For $\ell<K$ this means
+no key among the three processes has a level above $\ell$.
+Its probability is $\exp(-(2-\theta)2^\ell 2^{-\ell})$.
+At overlap $1/4$ versus $1/2$ the increase is
+$e^{-3/2}-e^{-7/4}$. At $\ell=K$ the event is certain under
+both hypotheses. Losing this one distinction need not destroy
+all information.
+
+\paragraph{Prior work.}
+HyperMinHash~\cite{hyper} stores an exponent and extra digits
+of a minimum. Reversing the order gives the corresponding maximum
+convention. Ertl~\cite{ertl} derived the paired HyperLogLog likelihood
+from three Poisson components. The SetSketch analysis~\cite{setsketch}
+includes a likelihood based on counts of the three register comparisons.
+Kucherov and Skiena~\cite{values} use the value of a matching MinHash
+code to refine an estimate of similarity. Here we optimize the
+worst-load testing rate over ordered mark laws. The lower bound lets
+the test use every observed value, including unequal pairs.
+
+\section{What a tie reveals}\label{sec:info}
+\ReaderFocus{lem:budget}
+
+Write $Q_j=\sum_{i\ge j}p_i$ for the inclusive upper tail.
+For a given mark $j$ put $x=\lambda p_j$ and
+$u=\lambda(Q_j-p_j)$. The chance of a tie at $j$ is
+\begin{equation}\label{eq:tie}
+ D_j(\theta,\lambda)=e^{-(2-\theta)u}
+ \left[(1-e^{-x})^2+e^{-2x}(e^{\theta x}-1)\right].
+\end{equation}
+Indeed, exclude higher marks, then use inclusion and exclusion for
+the two sides to have a mark at $j$. Differentiating gives
+\[
+ \partial_\theta D_j=uD_j+x e^{-(2-\theta)(u+x)} .
+\]
+The two terms in brackets in~\eqref{eq:tie} explain the weights
+below. At a rare mark the background probability of a tie is of
+order $x^2$, while the contribution of shared keys is of order
+$\theta x$ when $u$ is bounded.
+
+For probability masses $P,Q$ write
+$H^2(P,Q)=\sum_i(\sqrt{P_i}-\sqrt{Q_i})^2$.
+The affinity $1-H^2/2$ multiplies over independent observations.
+Consequently the squared distance for $m$ pairs is at most $m$
+times the one-pair distance. Total variation, half the sum of the
+absolute probability differences, is at most $H$ by Cauchy--Schwarz.
+Define
+\[
+ B(\lambda,r)=\sum_j e^{-\lambda Q_j/8}\min\{1,\lambda p_j/r\}.
+\]
+
+\begin{lemma}[Information in a pair]\label{tm-occupancy}\coverage{absent}
+At a given load, the squared Hellinger distance between the pair
+laws at $r$ and $2r$ is at most $Cr^2(1+B(\lambda,r))$.
+For $1\le\lambda\le2$ it is comparable to
+$r^2\sum_j p_j/(p_j+r)$.
+\end{lemma}
+\begin{proof}
+Omit marks of zero mass. Bound the sum of squared probability
+derivatives divided by their probabilities for $r\le\theta\le2r$.
+For $X<Y=j$ the joint mass is the marginal mass of $X$ times
+\[
+ e^{-(1-\theta)u}(1-e^{-(1-\theta)x}),
+\]
+since the larger maximum must be private. The absolute logarithmic
+derivative is at most $u+2$. The reversed comparison has the same
+bound. At a marginal maximum the load above it has tail bounded
+by $e^{-z}$ at $z\ge0$, since reaching that much upper tail requires
+all its arrivals to be absent. This also holds with load $\lambda$
+above an empty maximum. Thus the off-diagonal terms and the $uD_j$
+part of the tie derivative cost at most a constant in total. The
+empty pair contributes $\lambda^2 e^{-(2-\theta)\lambda}$.
+
+For $x\le1$ the bracket in~\eqref{eq:tie} is comparable to
+$x(x+\theta)$. For $x>1$ its first term is bounded below by a
+positive constant. Hence
+\[
+ \frac{x^2 e^{-2(2-\theta)(u+x)}}{D_j}
+ \le C e^{-(u+x)/8}\min\{1,x/r\}.
+\]
+Square the two derivative terms separately at cost two. Integrating
+the derivative of each square root and using Cauchy--Schwarz proves
+the upper bound.
+
+At bounded load $D_j\asymp p_j(p_j+r)$ and
+$\partial_\theta D_j\asymp p_j$ throughout the interval.
+The ties alone therefore give the lower bound. The sum of
+$p_j/(p_j+r)$ is at least $1/(1+r)$, so it absorbs the constant
+in the upper bound.
+\proves{tm-occupancy}
+\end{proof}
+
+The sum has a sampling interpretation. Take a random number of
+independent marks, with probability $r/(1+r)^{i+1}$ of taking
+$i\ge0$. The probability of missing mark $j$ is $r/(r+p_j)$.
+Thus the sum is the expected number of different marks seen.
+
+\begin{lemma}[Sharing the alphabet across loads]\label{lem:budget}\coverage{absent}
+The average of $B(2^\ell,r)$ over integers $0\le\ell\le L$
+is at most $CV$.
+\end{lemma}
+\begin{proof}
+Put $b_j=\max\{Q_j,2^{-L}\}$ and $w_j=p_j/b_j$.
+For $2^\ell b_j\le1$ sum $\min\{1,2^\ell b_j w_j/r\}$.
+The unsaturated terms form a geometric sum and there are at most
+$1+\log_2(w_j/r)$ saturated terms when $w_j\ge r$.
+For $2^\ell b_j>1$ we have $b_j=Q_j$. Exponential decay bounds this
+part by $C\min\{1,w_j/r\}$, using either bound on the minimum.
+Together the sums are at most $C\log(1+w_j/r)$.
+The intervals from $Q_j-p_j$ to $Q_j$ have disjoint interiors, so
+\[
+ \sum_j w_j\le \int_0^1\frac{dz}{\max\{z,2^{-L}\}}
+ =1+L\log 2.
+\]
+Apply concavity of the logarithm after padding to $M$ terms with
+zeros, divide by $L+1$, and use the separate bound $B\le M$.
+\proves{lem:budget}
+\end{proof}
+
+\section{Reading the registers without the load}\label{sec:test}
+\ReaderPartOf{tm-range}\ReaderFocus{lem:test}
+
+\begin{lemma}[A weighted tie test]\label{lem:test}\coverage{absent}
+The $2L$-level design allows a test of $\theta\le r$ against
+$3r/2\le\theta\le2r$ with maximum error at most $C e^{-cA}$ in
+the Poisson experiment, without the load.
+\end{lemma}
+\begin{proof}
+Since $V\le1/r$, we can increase $C$ to cover $mr<4$.
+Split the buckets into thirds differing in size by at most one.
+
+\paragraph{Locate a useful range.}
+Take the lower median of the first group's left levels, counting
+empty as zero, and clip to $[0,L]$ to obtain $\ell$.
+The marginal probability of level at most $j$ is
+$\exp(-\lambda 2^{-j})$ for $0\le j<2L$. Except with probability
+$C e^{-cm}$, $|\ell-\log_2\lambda|\le3$. Indeed, below the lower
+cut this probability is at most $e^{-8}$, and immediately below
+the first offending upper level it is at least $e^{-1/4}$.
+Apply the binomial tail bound at the two cuts whenever clipping
+does not preclude the error.
+
+Then $a=\lambda 2^{-\ell}$ lies in $[1/8,8]$. On the second group
+take the fraction of left levels at most $\ell$, clip it to
+$[e^{-8},e^{-1/8}]$ and take minus its logarithm to obtain
+$\widehat a$. Conditional on a good first group, Hoeffding's
+inequality and the Lipschitz bound for the clipped logarithm give
+\[
+ \Pr(|\widehat a-a|\ge z)\le 2e^{-cmz^2}\qquad(z>0).
+\]
+
+\paragraph{Use the next levels.}
+For each mark $j$ at level $\ell+d$, $1\le d\le L$, put
+$w=2^{-d}/h$. In sums over these marks, $w$ takes the value for
+the current mark. A third-group pair scores $1/(w+r)$ for an
+exact tie at such a mark and zero otherwise. Compare its sample
+mean with
+\[
+ \sum_j \frac{D_j(5r/4,2^\ell\widehat a)}{w+r},
+\]
+choosing the larger overlap above the threshold. The exact formula
+includes the doubled mass of the clipped last level.
+
+At any trial $a$ in the clipping interval, $w/8\le x\le16w$
+and $u+x\le8$. Equation~\eqref{eq:tie} gives, for $0\le\theta\le2r$,
+\[
+ \partial_\theta D_j\ge cw,\qquad
+ D_j+|\partial_a D_j|\le Cw(w+\theta).
+\]
+For the second bound differentiate with $u,x$ proportional to $a$.
+The derivative of the square contributes at most $Cw^2$ and that
+of the shared term at most $Cw\theta$.
+Write
+\[
+ S(r)=\sum_j\frac{w}{w+r}
+ =h\sum_{d=1}^L\frac{1}{1+hr2^d}\asymp V.
+\]
+For $hr\ge1$ sum the geometric tail. For $hr<1$ count terms up to
+$\log_2(1/(hr))$ and sum the remaining tail. This gives
+$h\min\{L,\log(1+1/(hr))\}$ up to constants, and $h\asymp M/L$.
+
+At the true load the threshold separates either mean by at least
+$crS(r)$. Its derivative in $a$ is bounded by $C\sum_j w\le C$.
+The chance that estimation consumes half the gap is at most
+$C e^{-cmr^2 S(r)^2}$. The score has second moment at most $CS(r)$
+and is bounded by $1/r$. Bernstein's inequality for the last group
+now gives the result since $S(r)$ is bounded below.
+\proves{lem:test}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tm-range}]
+By Lemma~\ref{lem:budget} some dyadic load has $B\le CV$.
+By Lemma~\ref{tm-occupancy} and the product bound the total variation
+there is at most $C\sqrt A$, since $V$ is bounded below.
+The sum of testing errors is at least one minus total variation.
+Lemma~\ref{lem:test} supplies the upper bound.
+\proves{tm-range}\uses{tm-occupancy,lem:budget,lem:test}
+\end{proof}
+
+For one query the test scans the arrays in order. Histograms of
+levels suffice for the first two groups. For the third group the
+weight depends only on the level, though equality requires agreement
+of subranks. This takes $O(m+M)$ arithmetic and elementary function
+evaluations and $O(L)$ auxiliary counters. These counts exclude hash
+evaluation and do not specify floating-point accuracy.
+
+
+\section{Fixed counts}\label{sec:fixed}
+\ReaderFocus{tm-fixed}\ReaderCites{paslev}
+
+Fixing the set sizes makes the buckets dependent. For the lower
+bound we hide the identities of the shared keys in two randomly
+ordered lists. For the upper bound we condition on the three
+population counts. Keys too small to change either maximum absorb
+the cost of conditioning.
+
+\begin{theorem}[Fixed counts]\label{tm-fixed}\coverage{absent}\uses{lem:test}\ReaderCites{paslev}
+Let $L\ge1$, $M\ge4L$, $0<r\le1/4$ and $mr\ge1$.
+Each set has $n$ distinct keys, with $m\le n\le m2^L$.
+The number $k$ of common keys is $s=\lfloor nr\rfloor$ or $2s$.
+Write $P_k$ for the law of the paired maxima and $\lambda=n/m$.
+For every mark law,
+\[
+  \operatorname{TV}(P_s,P_{2s})
+    \le C\sqrt{mr^2 B(\lambda,r)} .
+\]
+Thus for every law chosen before $n$, some $n=m2^\ell$,
+$0\le\ell\le L$, forces maximum error at least
+$(1-C\sqrt A)/2$ even with $n$ supplied. The design and test of
+Lemma~\ref{lem:test} have maximum error at most $C e^{-cA}$
+uniformly in $n$ without knowing it.
+\end{theorem}
+
+\begin{proof}
+\emph{A hidden matching.}
+Consider two lists of $N$ independent draws each from the same
+$D$ positive symbol probabilities $\pi_a$. Choose a uniform matching
+of $k$ positions on each side and copy each matched left draw to the
+right. Relative to independent lists the likelihood ratio $R$ averages
+the product of $\mathbf{1}\{X_i=Y_j\}/\pi_{X_i}$ over matched edges
+$(i,j)$. For the second moment superpose two independent matchings.
+Each path contributes one by successive integration from an endpoint.
+Each alternating cycle, including a doubled edge, contributes $D$,
+since every vertex must have the same symbol and all probabilities
+cancel. For the full permutation version of the cycle argument see
+\cite[eq.~(71)]{paslev}.
+
+Write $(a)_d$ and $a^{\overline d}$ for falling and rising factorials.
+Expanding each cycle factor as $1+(D-1)$ gives, for $k/N\le2/3$,
+\[
+ \mathbb E_0 R^2
+ =\sum_{d=0}^k \left(\frac{(k)_d}{(N)_d}\right)^2
+      \frac{(D-1)^{\overline d}}{d!}
+ \le (1-(k/N)^2)^{-(D-1)} .
+\]
+Indeed, choose $d$ edges of the first matching lying in the selected
+cycles and permute their right endpoints. The second matching contains
+the prescribed edges with probability $(k)_d/(N)_d^2$. Summing the
+weights over permutations gives the rising factorial, since each new
+element starts a cycle or follows an earlier element. When
+$(D-1)(k/N)^2\le1$, subtracting one gives a bound of order
+$(D-1)(k/N)^2$ for the variance. By Cauchy--Schwarz and the trivial
+bound one in the remaining case, the distance to independence is at
+most $C(k/N)\sqrt{D-1}$.
+
+\emph{Which symbols matter?}
+Put $X=mr^2 B(\lambda,r)$. For $n\ge8$ expose
+$\lfloor n/4\rfloor$ private keys on each side as pilots. Randomly
+order the remaining $N=n-\lfloor n/4\rfloor$ keys on each side.
+Their bucket and mark pairs have exactly the matching law above,
+with $k/N\le2/3$. A symbol $(b,j)$ is visible if either pilot maximum
+in bucket $b$ lies below $j$. Its probability of visibility is at most
+$2e^{-\lambda Q_j/8}$, since each pilot hits bucket $b$ at rank at
+least $j$ with probability $Q_j/m$.
+
+Keep visible symbols with $\lambda p_j\ge r$ and pool all others into
+one symbol. Conditional on the pilots, $D-1$ is at most the number
+kept. Averaging the matching bound by Jensen's inequality therefore
+costs at most $C\sqrt X$ in total variation.
+
+Restore every pooled draw independently from its conditional law.
+This restores independent lists exactly. On a matched pooled pair
+the true law reuses the first draw. Resampling the second can change
+a maximum only if either draw is visible with $\lambda p_j<r$.
+Including the probability of pooling, the cost per match is at most
+twice the mass of these symbols. Averaging over pilots costs at most
+\[
+ 4k\sum_{\lambda p_j<r}p_j e^{-\lambda Q_j/8}\le 8X .
+\]
+Both hypotheses thus lie within $C\sqrt X+8X$ of the same independent
+law of maxima. Truncating at one proves the stated bound. For $n<8$,
+$r\ge1/n$ and $B(\lambda,r)\ge e^{-7/8}\sum_j p_j$, so increasing
+$C$ suffices. Lemma~\ref{lem:budget} gives a dyadic load with
+$B(\lambda,r)\le CV$. At this load maximum error dominates the
+equal-prior error $(1-\operatorname{TV}(P_s,P_{2s}))/2$ of the best test.
+
+\emph{Conditioning on the counts.}
+It suffices to consider $A\ge4$. Since $A\le mr$, the actual fraction
+$\theta=k/n$ satisfies $\theta\le r$ or
+$3r/2\le\theta\le2r$. Thus the threshold $5r/4$ in
+Lemma~\ref{lem:test} works in the Poisson model at this $\theta$.
+Conditioning the two private totals and the shared total to equal
+their means $n-k,n-k,k$ gives the fixed sets by uniform allocation.
+
+Split each private Poisson process equally into pilots and reserves.
+Call a bucket good if both pilot maxima reach a median mark. Its
+probability is at least $(1-e^{-\lambda/8})^2$, since $k\le n/2$.
+Except with probability $C e^{-cn}$ at least a fraction
+$\delta=(1-e^{-1/8})^2/2$ of the buckets are good. For $\lambda\le64$
+use the binomial lower tail. For larger loads the probability that at
+least half fail is at most $2^m(2e^{-\lambda/8})^{m/2}$.
+
+Expose the pilots. In each good bucket hide arrivals at or below
+the median in each of the two private reserves and in the shared
+process. Expose everything else. This determines
+the maxima. Given the exposure, the three hidden counts are independent
+Poisson variables. On success each hidden mean is at least $\delta/4$
+times its corresponding total mean. By Stirling's formula the largest
+atom at mean $a$ is of order $(1+a)^{-1/2}$, attained at $a$ for
+integer $a$. Hence on success the conditional probability of the three
+required totals is at most a constant times their unconditional
+probability. On failure division by the latter costs at most
+$C(1+n)^{3/2}$. Consequently any error event $E$ determined by the
+maxima satisfies
+\[
+ P_k(E)\le C\Pr_{\mathrm{Poisson}}(E)+C e^{-cn}.
+\]
+Apply Lemma~\ref{lem:test} and use $A\le n$.
+\proves{tm-fixed}\imports{paslev}\uses{lem:budget,lem:test}
+\end{proof}
+
+\section{Application: what to store}\label{sec:choice}
+\ReaderFocus{prop:space}
+
+\begin{proposition}[A six-bit register]\label{prop:six}\coverage{absent}
+Take $m=2^{17}$ buckets and two sets each with $n=2^{29}$ keys.
+Suppose the intersection fraction is $1/16$ or $1/8$.
+Consider two clipped geometric layouts with 48 marks each.
+With six levels and eight subranks, every test has maximum error
+above $0.48$. With 24 levels and two subranks, a threshold on
+a single count has maximum error below $0.02$.
+\end{proposition}
+\begin{proof}
+Either layout takes six bits per bucket, hence 96 KiB per array
+when packed. In the first layout the largest mark has probability
+$1/256$. Each register misses it with probability at most $e^{-16}$.
+Under either hypothesis both arrays are entirely saturated with
+probability at least $1-2m e^{-16}$. On this common outcome the
+average error alone is at least $(1-2m e^{-16})/2>0.48$.
+
+In the second layout count buckets where both levels are at most
+12. A key crosses this cut in any particular bucket with probability
+$1/n$. There are $(2-\theta)n$ distinct keys in the union. The mean
+fraction counted is
+\[
+ z(\theta)=(1-1/n)^{(2-\theta)n}.
+\]
+On the stated interval $z'(\theta)\ge z(\theta)>1/8$.
+Indeed $\log(1-1/n)\ge-1/(n-1)$ and $(2-\theta)n/(n-1)<2$.
+Thus the two means differ by more than $1/128$.
+
+Use their midpoint. To justify the tail bound, call a bucket empty
+if no key crosses the cut there. For any group of buckets the
+probability all are empty is at most the product of their empty
+probabilities, by $1-i/n\le(1-1/n)^i$ for $i$ buckets.
+The same product bound holds for all being hit. Conditioning on one
+bucket being empty redistributes each of its hits independently among
+the remaining outcomes, which can only help all the other buckets
+be hit. Thus conditioning on that bucket being hit can only hurt
+this event. Induct on the number of buckets.
+Expanding the exponential moment as a product of one plus a
+nonnegative multiple of each indicator gives the independent
+upper bound for either count. The usual Hoeffding bound therefore
+gives error at most $\exp(-2m/256^2)=e^{-4}<0.02$ on each side.
+\proves{prop:six}
+\end{proof}
+
+For this particular query each site can send just a 16 KiB mask.
+Set a bit for each empty bucket or maximum at level 12 or below.
+Intersect the masks and count the set bits. If the cut is known
+before collection, the sites can keep the masks alone.
+
+The short register in this calculation runs out of range. There is
+a subtler reason to buy extra levels. Even if the last level reaches
+the largest specified load, the readout may need levels beyond it.
+
+\begin{corollary}[Equal space through the nominal range]\label{prop:space}\coverage{absent}
+\ReaderInteractive{window}
+Let $L$ tend to infinity, $M=4L$, $r=1/L$, and take $m$ a multiple
+of $L$ asymptotic to $L^2/\sqrt{\log L}$. At load one, both $L$
+levels with four subranks and $2L$ levels with two allow testing
+with vanishing error. At load $2^L$ the best maximum error of the
+first tends to one half. The second allows vanishing error uniformly
+over the load range without knowing the load. This holds for both
+count models.
+\end{corollary}
+\begin{proof}
+At load one the first $\lfloor\log_2 L\rfloor$ levels contribute
+order $\log L$ to the sum in Lemma~\ref{tm-occupancy}. Use weights
+$1/(p_j+r)$ there and the known unit load. The proof of
+Lemma~\ref{lem:test} with $w=p_j$ gives error tending to zero since
+$mr^2\log L$ diverges. The conditioning argument of
+Theorem~\ref{tm-fixed} transfers this test.
+
+At the highest load each subrank in level $j$ of the first layout
+has $\lambda Q_i\ge 2^{L-j}/4$, where $i$ indexes that subrank.
+Hence $B$ is bounded by $4\sum_{d\ge0}\exp(-2^d/32)$.
+Since $mr^2$ tends to zero, the product distance bound and the
+fixed-count variation bound give the impossibility even for full
+arrays. A fair coin attains error one half. For the second layout
+$V\asymp\log L$, so the uniform upper bounds apply.
+\proves{prop:space}\uses{tm-occupancy,lem:test,tm-range,tm-fixed}
+\end{proof}
+
+\section{Conclusion}\label{sec:end}
+\ReaderFocus{prop:space}
+
+The levels above the typical maximum matter because a tie there is
+less likely to be accidental. The design preserves those levels even
+at the largest load. A reader of existing registers can change the
+weights but cannot recover a level that was discarded when the
+summary was built.
+
+Two questions remain. If the two marginal loads can be very different,
+which levels should receive the available subranks? If the update and
+merge rule may keep information other than the maximum, does the
+same cost of covering a load range persist?
+
+\input{disclosure}
+\input{references}
+\end{document}
