@@ -144,15 +144,39 @@ both hypotheses. Losing this one distinction need not destroy
 all information.
 
 \paragraph{Prior work.}
-HyperMinHash~\cite{hyper} stores an exponent and extra digits
-of a minimum. Reversing the order gives the corresponding maximum
-convention. Ertl~\cite{ertl} derived the paired HyperLogLog likelihood
-from three Poisson components. The SetSketch analysis~\cite{setsketch}
-includes a likelihood based on counts of the three register comparisons.
-Kucherov and Skiena~\cite{values} use the value of a matching MinHash
-code to refine an estimate of similarity. Here we optimize the
-worst-load testing rate over ordered mark laws. The lower bound lets
-the test use every observed value, including unequal pairs.
+Our model sits at the intersection of two sketching traditions.
+MinHash~\cite{broder1997,bcfm2000} estimates set similarity from
+matching minima of random permutations; its space and update costs were
+reduced by retaining only the lowest $b$ bits of each minimum
+hash~\cite{likonig2010} and by partitioning one hash across
+buckets~\cite{loz2012}.
+Distinct-element sketches, from probabilistic counting~\cite{fm1985} to
+HyperLogLog~\cite{hll2007}, instead record the largest geometric rank in
+each bucket to cover a wide cardinality range in doubly logarithmic
+register space.
+Hybrid registers combine both ideas:
+HyperMinHash~\cite{hyper} stores an exponent and extra digits of a
+minimum (reversing the order gives the maximum convention used here),
+Ertl~\cite{ertl} derived the paired HyperLogLog likelihood from three
+Poisson components, SetSketch~\cite{setsketch} interpolates between
+MinHash and HyperLogLog with a likelihood based on register comparisons,
+and Kucherov and Skiena~\cite{values} use the value of a matching
+MinHash code to refine a similarity estimate.
+
+In streaming and communication complexity, early space lower bounds for
+frequency moments~\cite{ams1999} and optimal algorithms for distinct
+elements~\cite{knw2010} were complemented by Pagh, St\"ockel, and
+Woodruff~\cite{psw2014}, who established general bit-complexity lower
+bounds for estimating set intersection from independent summaries.
+Our problem fixes the sketch architecture to $m$ paired maximum
+registers over an $M$-value alphabet and optimizes the worst-load
+testing rate over all ordered mark laws, while letting the test use
+every observed value, including unequal pairs.
+The Poisson lower bound uses Hellinger affinity and Le~Cam's two-point
+reduction~\cite{lecam1986,tsybakov2009}, and the fixed-count lower bound
+reduces to a second-moment chi-squared calculation of Ingster--Suslina
+type~\cite{ingster2003} via the hidden-matching cycle expansion
+of~\cite{paslev}.
 
 \section{What a tie reveals}\label{sec:info}
 \ReaderFocus{lem:budget}

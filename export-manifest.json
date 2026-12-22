@@ -1,5 +1,5 @@
 {
-  "content_sha256": "788db49dfc46369f7025b1b6c35c955c0dac7a01881571f4828204effd98e5b1",
+  "content_sha256": "966e778c0c97badde619691b1feaba5ae2d84410e16098a1079a778554711847",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "5031606c233ce3f82a5777aef3aca28bd1944f1ad11905728e95a21ede14d0db",
+      "sha256": "9e8a30f03516634c122eae33c37dad5aaa4775139b5584c33314287f71b4cd94",
       "source_blob": null
     },
     {
@@ -119,22 +119,22 @@
       "source_blob": "95fc16fd83d24832b68a37b8a0674d159bac4964"
     },
     {
-      "bytes": 316122,
+      "bytes": 325315,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "6934667c32749ab0874613306b5498704788f6a6df4987f24949b982899ff043",
-      "source_blob": "57d40876789794540a7ebe076489ac411689caf2"
+      "sha256": "bdcb0ab52ba6af2019e10ff12b738a87f8530637a5b4c5c7abc5f78108cf0c22",
+      "source_blob": "f1def9d469efd658d241902f118cc57bea597a0f"
     },
     {
-      "bytes": 25680,
+      "bytes": 27035,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "fad8c4f01718084d96816380252307f15f678f80ba98597568328d95c48d182d",
-      "source_blob": "07c2063e393fb4fc5b9a01176d49a74dc95730c1"
+      "sha256": "4f4b9d0f29798ce9b9974ec4bc581f01d83bbf86b35ca4cff4b53b56bd67fcea",
+      "source_blob": "1078a93185b162448c9554dad46df2bad067d2c1"
     },
     {
       "bytes": 19382,
@@ -164,13 +164,13 @@
       "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
     },
     {
-      "bytes": 1024,
+      "bytes": 4449,
       "mode": "100644",
       "path": "references.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "5a50f3cd86f59963f64abbd5bca4d69ea743afe582d6f9371c99be5e3aafad12",
-      "source_blob": "95142945e1458b32acb99db5e0f60d9f6bbb608c"
+      "sha256": "5e7a20d573126c572b7335dae016fced219f9c789ef6e92df87a4aaaf435123c",
+      "source_blob": "fe1dfc529e8fbb5ab62eb913ccdcb53971bde017"
     },
     {
       "bytes": 154,
