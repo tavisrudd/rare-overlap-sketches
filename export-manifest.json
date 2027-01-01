@@ -1,5 +1,5 @@
 {
-  "content_sha256": "af67dd07ad7275a50bc018b4f7cf710daf337090e86ce602062c6702312f43f7",
+  "content_sha256": "bca8429b70ab515a2f90d7bbebe8c15d1e7aaf023cff449e0d7590eda515133a",
   "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "e57369bc65e4c94dec3aec39daf475ce6562dee03ea7def87230805ee51e65a9",
+      "sha256": "dc507928e39c3be97d698376539e0f62cefbf5c4662bb10b96149095d32913a6",
       "source_blob": null
     },
     {
@@ -227,13 +227,13 @@
       "source_blob": "befd01b06944faa42c1523dd6b88a5648edd75a1"
     },
     {
-      "bytes": 5599,
+      "bytes": 5444,
       "mode": "100644",
       "path": "verification/imported-sources.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "a06cd547a76884e267865440b9bededd2483bbc96d4531ee65a98ff0c290bf4b",
-      "source_blob": "23efaea4d5243aa633ff7e29c589c47a453e8262"
+      "sha256": "57d7cc0c304dd09cdba793012283b2c72c8484b8bc8c59107b79bb983937004e",
+      "source_blob": "6738b927f00976e1184fff91c0d62aa5468a24e5"
     }
   ],
   "github": "tavisrudd/rare-overlap-sketches",
